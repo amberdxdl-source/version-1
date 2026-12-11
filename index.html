@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>憶護通 YiHuTong — 失智與高齡智慧照護系統</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f2f7f5',
+              100: '#dfece7',
+              200: '#bfe0d4',
+              500: '#4a8b74',
+              600: '#39705d',
+              700: '#2d594a',
+            },
+            warm: {
+              50: '#faf9f6',
+              100: '#f3efe8',
+              200: '#e6dfd3',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #faf9f6;
+      color: #2c3531;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-white border-b border-warm-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo 與系統名稱 -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-500 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-gray-800">憶護通 YiHuTong</h1>
+            <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 font-medium">智慧照護版</span>
+          </div>
+          <p class="text-xs text-gray-500">失智與高齡智慧照護系統</p>
+        </div>
+      </div>
+
+      <!-- 長輩狀態、一鍵下載與緊急按鈕 -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden xl:flex items-center gap-2 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-200">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-sm font-medium text-brand-700">照護對象：陳林阿嬤（82歲）｜目前狀態穩定</span>
+        </div>
+        <button type="button" onclick="downloadIndexHtml()" class="flex items-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-sm font-semibold px-3 py-2 rounded-xl transition" title="將目前網頁原始碼下載為 index.html">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">下載 index.html</span>
+        </button>
+        <button type="button" onclick="triggerSOS()" class="flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm transition">
+          <i data-lucide="phone-call" class="w-4 h-4"></i>
+          <span>緊急求助 SOS</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 功能分頁導覽 -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-2 overflow-x-auto py-2 border-t border-warm-100 bg-warm-50/60">
+      <button type="button" onclick="switchTab('dashboard', this)" class="nav-btn active flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-brand-500 text-white shadow-sm whitespace-nowrap transition">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 總覽儀表板
+      </button>
+      <button type="button" onclick="switchTab('cognitive', this)" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-white whitespace-nowrap transition">
+        <i data-lucide="brain" class="w-4 h-4"></i> AI 認知與懷舊訓練
+      </button>
+      <button type="button" onclick="switchTab('safety', this)" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-white whitespace-nowrap transition">
+        <i data-lucide="map-pin" class="w-4 h
